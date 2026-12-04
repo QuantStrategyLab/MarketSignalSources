@@ -1,0 +1,12 @@
+[importlinter]
+root_package = market_signal_sources
+
+[importlinter:contract:core_no_cli]
+name = Core artifacts, providers, and derived modules must not import CLI
+type = forbidden
+source_modules =
+    market_signal_sources.artifacts
+    market_signal_sources.providers
+    market_signal_sources.derived
+forbidden_modules =
+    market_signal_sources.cli

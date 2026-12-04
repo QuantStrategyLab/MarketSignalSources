@@ -56,13 +56,16 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
-          python -m pip install -e . pytest 'ruff==0.15.22' build
+          python -m pip install -e . pytest 'ruff==0.15.22' import-linter build
 
       - name: Verify dependencies
         run: python -m pip check
 
       - name: Ruff
         run: ruff check .
+
+      - name: Run import-linter architecture contract
+        run: PYTHONPATH=src lint-imports
 
       - name: Run tests
         run: python -m pytest tests -q
